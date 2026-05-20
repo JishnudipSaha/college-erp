@@ -1,21 +1,23 @@
 package database;
 
+import java.io.FileInputStream;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.util.Properties;
 
 public class DatabaseConnection {
-
-    static final String URL =
-            "jdbc:mysql://localhost:3306/college_erp";
-
-    static final String USER = "root";
-    static final String PASSWORD = "your_password_here";
 
     public static Connection connect() {
 
         try {
-            Connection con =
-                    DriverManager.getConnection(URL, USER, PASSWORD);
+            Properties props = new Properties();
+            props.load(new FileInputStream("config.properties"));
+
+            String url = props.getProperty("db.url");
+            String user = props.getProperty("db.user");
+            String password = props.getProperty("db.password");
+
+            Connection con = DriverManager.getConnection(url, user, password);
 
             System.out.println("Database Connected");
 
